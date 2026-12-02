@@ -80,7 +80,7 @@ public class MainActivity extends AppCompatActivity {
             tvResultat.setVisibility(View.VISIBLE);
             tvProbabilite.setVisibility(View.VISIBLE);
 
-            if (reponse.isEstSpam()) {
+            if (reponse.isSpam()) {
                 tvResultat.setText(getString(R.string.resultat_spam));
                 tvResultat.setTextColor(getResources().getColor(android.R.color.holo_red_dark));
             } else {
@@ -90,9 +90,9 @@ public class MainActivity extends AppCompatActivity {
 
             tvProbabilite.setText(getString(R.string.probabilite, reponse.getProbabiliteSpam() * 100));
 
-            String message = reponse.getMessage();
-            if (!TextUtils.isEmpty(message)) {
-                Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+            String label = reponse.getLabel();
+            if (!TextUtils.isEmpty(label)) {
+                Toast.makeText(this, "Label : " + label, Toast.LENGTH_LONG).show();
             }
         });
 

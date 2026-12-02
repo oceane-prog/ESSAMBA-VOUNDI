@@ -26,9 +26,9 @@ public class SpamRepositoryTest {
     @Test
     public void testReponseAnalyseDefaultValues() {
         ReponseAnalyse reponse = new ReponseAnalyse();
-        assertFalse(reponse.isEstSpam());
+        assertFalse(reponse.isSpam());
         assertEquals(0.0, reponse.getProbabiliteSpam(), 0.0);
-        assertNull(reponse.getMessage());
+        assertNull(reponse.getLabel());
     }
 
     @Test
