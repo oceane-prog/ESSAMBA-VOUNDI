@@ -1,3 +1,11 @@
 <resources>
     <string name="app_name">SpamGuard</string>
+    <string name="titre_ecran">Analyse SpamGuard</string>
+    <string name="saisir_texte">Saisissez le texte à analyser...</string>
+    <string name="btn_analyser">Analyser</string>
+    <string name="resultat_spam">Ce texte est un SPAM</string>
+    <string name="resultat_pas_spam">Ce texte n\'est pas un spam</string>
+    <string name="probabilite">Probabilité de spam : %.0f%%</string>
+    <string name="message_erreur">Erreur : %s</string>
+    <string name="chargement">Analyse en cours...</string>
 </resources>

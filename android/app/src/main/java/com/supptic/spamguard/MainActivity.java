@@ -1,14 +1,32 @@
 package com.supptic.spamguard;
 
 import android.os.Bundle;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.ViewModelProvider;
+
+import com.supptic.spamguard.network.SpamViewModel;
 
 public class MainActivity extends AppCompatActivity {
+
+    private EditText etTexte;
+    private Button btnAnalyser;
+    private ProgressBar progressBar;
+    private TextView tvResultat;
+    private TextView tvProbabilite;
+    private TextView tvErreur;
+    private SpamViewModel viewModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -19,6 +37,64 @@ public class MainActivity extends AppCompatActivity {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
+        });
+
+        // Initialisation des vues
+        etTexte = findViewById(R.id.et_texte);
+        btnAnalyser = findViewById(R.id.btn_analyser);
+        progressBar = findViewById(R.id.progress_bar);
+        tvResultat = findViewById(R.id.tv_resultat);
+        tvProbabilite = findViewById(R.id.tv_probabilite);
+        tvErreur = findViewById(R.id.tv_erreur);
+
+        // Initialisation du ViewModel
+        viewModel = new ViewModelProvider(this).get(SpamViewModel.class);
+
+        // Observateurs
+        viewModel.getResultat().observe(this, reponse -> {
+            progressBar.setVisibility(View.GONE);
+            tvResultat.setVisibility(View.VISIBLE);
+            tvProbabilite.setVisibility(View.VISIBLE);
+
+            if (reponse.isEstSpam()) {
+                tvResultat.setText(getString(R.string.resultat_spam));
+                tvResultat.setTextColor(getResources().getColor(android.R.color.holo_red_dark));
+            } else {
+                tvResultat.setText(getString(R.string.resultat_pas_spam));
+                tvResultat.setTextColor(getResources().getColor(android.R.color.holo_green_dark));
+            }
+
+            tvProbabilite.setText(getString(R.string.probabilite, reponse.getProbabiliteSpam() * 100));
+
+            String message = reponse.getMessage();
+            if (!TextUtils.isEmpty(message)) {
+                Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+            }
+        });
+
+        viewModel.getErreur().observe(this, erreur -> {
+            progressBar.setVisibility(View.GONE);
+            tvErreur.setVisibility(View.VISIBLE);
+            tvErreur.setText(getString(R.string.message_erreur, erreur));
+        });
+
+        viewModel.getChargement().observe(this, enChargement -> {
+            if (enChargement != null && enChargement) {
+                progressBar.setVisibility(View.VISIBLE);
+                tvResultat.setVisibility(View.GONE);
+                tvProbabilite.setVisibility(View.GONE);
+                tvErreur.setVisibility(View.GONE);
+            }
+        });
+
+        // Clic sur le bouton analyser
+        btnAnalyser.setOnClickListener(v -> {
+            String texte = etTexte.getText().toString().trim();
+            if (!TextUtils.isEmpty(texte)) {
+                viewModel.analyser(texte);
+            } else {
+                etTexte.setError(getString(R.string.saisir_texte));
+            }
         });
     }
 }
