@@ -25,6 +25,6 @@ Le dataset contient 5 574 SMS. L'entraînement a utilisé 4 459 SMS et l'évalua
 | Modèle | Exactitude | Précision spam | Rappel spam | F1 spam |
 |---|---:|---:|---:|---:|
 | Naive Bayes | 0.9874 | 0.9927 | 0.9128 | 0.9510 |
-| Régression logistique | 0.9830 | 0.9390 | 0.9330 | 0.9360 |
+| Régression logistique | 0.9749 | 1.0000 | 0.8121 | 0.8963 |
 
 Le modèle retenu est Naive Bayes, car il obtient le meilleur F1-score pour la classe spam.
