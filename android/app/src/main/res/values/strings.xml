@@ -8,4 +8,7 @@
     <string name="probabilite">Probabilité de spam : %.0f%%</string>
     <string name="message_erreur">Erreur : %s</string>
     <string name="chargement">Analyse en cours...</string>
+    <string name="titre_historique">Historique des analyses</string>
+    <string name="btn_effacer_historique">Effacer l\'historique</string>
+    <string name="historique_vide">Aucune analyse enregistrée pour le moment.</string>
 </resources>
