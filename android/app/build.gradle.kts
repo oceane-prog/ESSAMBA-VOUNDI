@@ -42,4 +42,6 @@ dependencies {
     androidTestImplementation(libs.ext.junit)
     implementation(libs.lifecycle.viewmodel)
     implementation(libs.lifecycle.livedata)
+implementation(libs.retrofit.core)
+implementation(libs.retrofit.gson)
 }

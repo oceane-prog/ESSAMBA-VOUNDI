@@ -1,3 +1,14 @@
 <resources>
     <string name="app_name">SpamGuard</string>
+    <string name="titre_modele">À propos du modèle</string>
+    <string name="label_algorithme">Algorithme</string>
+    <string name="label_exactitude">Exactitude</string>
+    <string name="label_precision">Précision (spam)</string>
+    <string name="label_rappel">Rappel (spam)</string>
+    <string name="label_f1">Score F1 (spam)</string>
+    <string name="label_nb_entrainement">Messages d'entraînement</string>
+    <string name="label_nb_test">Messages de test</string>
+    <string name="label_date_entrainement">Date d'entraînement</string>
+    <string name="valeur_pourcentage">%.1f %%</string>
+    <string name="message_erreur">Erreur : %s</string>
 </resources>
